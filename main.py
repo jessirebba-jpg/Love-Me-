@@ -1059,7 +1059,7 @@ async def main() -> None:
         if sys.platform == "emscripten":
             try:
                 pygame.mixer.init()
-                pygame.mixer.music.load("music.ogg")
+                pygame.mixer.music.load("music-pygbag.ogg")
                 pygame.mixer.music.play(-1)
             except Exception:
                 # Some mobile browsers require a first tap before allowing audio.
