@@ -1,0 +1,41 @@
+
+name: Build Lily Bouquet with Pygbag
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "main.py"
+      - "lily_bouquet.py"
+      - "ReelAudio-31680.mp3"
+      - ".github/workflows/pygbag.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install pygbag
+
+      - name: Convert background music
+        run: ffmpeg -y -i "ReelAudio-31680.mp3" -ac 1 -ar 24000 -c:a libvorbis -q:a 4 music.ogg
+
+      - name: Build browser version
+        run: python -m pygbag --build "$GITHUB_WORKSPACE"
+
+      - name: Publish GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: build/web
+          
