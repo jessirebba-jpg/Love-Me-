@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Flowers For You 🌷</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080408;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+</style>
+</head>
+
+<body>
+
+<video id="bouquet" autoplay muted loop playsinline>
+  <source src="assets/bouquet.mp4" type="video/mp4">
+</video>
+
+<audio id="music" autoplay loop>
+  <source src="assets/music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("music");
+
+music.volume = 0.8;
+
+music.play().catch(() => {
+  // Some browsers block automatic audio playback.
+  // Playback may require the visitor's first interaction.
+});
+</script>
+
+</body>
+</html>
